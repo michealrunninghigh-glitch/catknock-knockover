@@ -4,10 +4,12 @@
 [![rank](https://make.fun/badge/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22/michealrunninghigh-glitch/catknock-knockover/rank.svg)](https://make.fun/bounty/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22)
 [![reward](https://make.fun/badge/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22/michealrunninghigh-glitch/catknock-knockover/reward.svg)](https://make.fun/bounty/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22)
 
-A square picture of an orange tabby sitting primly beside a freshly
-knocked-over coffee mug, eyes slid innocently away while a trail of coffee
-pawprints leads straight to it. Drawn procedurally with a small pure-stdlib
-rasterizer (2x supersampled, no third-party libraries).
+A square picture of a haloed orange tabby sitting primly beside a freshly
+knocked-over coffee mug: one paw raised in a shrug with coffee still
+dripping off it, the other paw casually resting on the mug, eyes slid
+innocently away, coffee pawprints on its chest and in the spill. Drawn
+procedurally with a small pure-stdlib rasterizer (2x supersampled, no
+third-party libraries).
 
 ## Run it
 
