@@ -1,8 +1,8 @@
 """The cat clearly did not knock over that mug.
 
 A haloed tabby sits primly beside a freshly tipped coffee mug, one paw
-raised in a shrug (coffee still dripping off it), the other paw casually
-resting on the mug, eyes slid away, coffee pawprints on its chest and
+raised in a shrug (coffee still dripping off it), the other paw pressing
+the mug down, eyes wide at the viewer, coffee pawprints on its chest and
 in the spill.  Pure-stdlib rasterizer, 2x supersampled, deterministic.
 """
 import math
@@ -193,11 +193,11 @@ def spill(cx=770):
     for x, y, rx, ry, d in ((cx, 884, 205, 70, -4), (cx - 170, 916, 165, 54, 3),
                             (cx - 330, 944, 120, 40, -3),
                             (cx + 110, 846, 105, 48, 10)):
-        rell(x, y, rx, ry, d, C("#4a2a16"))
+        rell(x, y, rx, ry, d, C("#5a3418"))
     for x, y, rx, ry, d in ((cx - 10, 878, 158, 50, -4),
                             (cx - 180, 910, 122, 38, 3)):
         rell(x, y, rx, ry, d, COF)
-    rell(cx - 60, 862, 120, 14, -5, C("#a06a38"), 130)   # glossy sheen
+    rell(cx - 70, 858, 105, 11, -5, C("#c98f52"), 105)   # glossy sheen
     pawprint(cx - 40, 908, 1.15, -16, C("#2e1a0c"), 215)
     pawprint(cx - 180, 938, 1.05, 14, C("#2e1a0c"), 205)
     pawprint(118, 958, 0.95, -14, C("#4a2a16"), 175)     # trail on the wood
@@ -230,16 +230,10 @@ def mug(x=716, y=638, scale=0.95):
          C("#f6ead2"))
     rell(x - 20 * scale, y + 98 * scale, 41 * scale, 81 * scale, 8, COFD)
     rell(x - 34 * scale, y + 68 * scale, 19 * scale, 38 * scale, 8, COF)
-    stroke(bez((x - 52 * scale, y + 164 * scale),
-               (x - 86 * scale, y + 196 * scale),
-               (x - 100 * scale, y + 220 * scale),
-               (x - 118 * scale, y + 242 * scale)), 10 * scale, C("#4a2a16"))
-    for dx, dy in ((-140, 220), (-92, 206), (-66, 236)):
-        ell(x + dx * scale, y + dy * scale, 6 * scale, 8 * scale, C("#4a2a16"))
     for x0 in (x + 20 * scale, x + 105 * scale):           # fresh steam
-        stroke(bez((x0, y - 52 * scale), (x0 - 22 * scale, y - 92 * scale),
-                   (x0 + 22 * scale, y - 128 * scale),
-                   (x0, y - 166 * scale)), 5, C("#ffffff"), 95)
+        stroke(bez((x0, y - 52 * scale), (x0 - 36 * scale, y - 92 * scale),
+                   (x0 + 36 * scale, y - 140 * scale),
+                   (x0, y - 196 * scale )), 6, C("#fff6e0"), 150)
 
 
 # ----------------------------------------------------------------- cat
@@ -278,8 +272,8 @@ def raised_paw(x0, y0, x1, y1):
     for dx, dy in ((-30, -26), (-10, -38), (10, -38), (30, -26)):
         ell(x1 + dx, y1 + dy, 9, 12, C("#f2a7a0"))
     pawprint(x1 + 6, y1 + 2, 0.85, 18, COF, 230)          # coffee on the paw
-    ell(x1 + 34, y1 + 78, 8, 13, C("#4a2a16"))            # drips falling
-    ell(x1 + 30, y1 + 104, 6, 9, C("#4a2a16"))
+    ell(x1 - 62, y1 + 66, 8, 13, C("#4a2a16"))            # drips falling
+    ell(x1 - 58, y1 + 98, 6, 9, C("#4a2a16"))
 
 
 def cat_head(cx, cy, r):
@@ -307,10 +301,10 @@ def cat_head(cx, cy, r):
     for sgn in (-1, 1):                                   # huge innocent
         ex = cx + sgn * r * 0.40                          # eyes, slid away
         oell(ex, cy - r * 0.02, r * 0.25, r * 0.30, C("#ffffff"), 5)
-        ell(ex - r * 0.13, cy - r * 0.09, r * 0.17, r * 0.23, C("#3f7d4e"))
-        ell(ex - r * 0.17, cy - r * 0.10, r * 0.085, r * 0.16, C("#161616"))
-        ell(ex - r * 0.10, cy - r * 0.19, r * 0.05, r * 0.065, C("#ffffff"))
-        arc(ex, cy - r * 0.36, r * 0.27, r * 0.14, 205, 335, 7, ORD)
+        ell(ex + r * 0.0, cy - r * 0.03, r * 0.17, r * 0.23, C("#3f7d4e"))
+        ell(ex + r * 0.0, cy - r * 0.03, r * 0.085, r * 0.16, C("#161616"))
+        ell(ex + r * 0.07, cy - r * 0.13, r * 0.05, r * 0.065, C("#ffffff"))
+        arc(ex, cy - r * 0.43, r * 0.26, r * 0.12, 205, 335, 6, ORD)
     poly([(cx - r * 0.11, cy + r * 0.34), (cx + r * 0.11, cy + r * 0.34),
           (cx, cy + r * 0.47)], C("#e2725b"))             # nose
     oell(cx - r * 0.06, cy + r * 0.63, r * 0.075, r * 0.095,
@@ -324,30 +318,55 @@ def cat_head(cx, cy, r):
     ell(cx + r * 0.62, cy + r * 0.42, r * 0.17, r * 0.10, C("#f2a7a0"), 115)
 
 
+
+def room2(table=False):
+    rect(0,0,1024,1024,C("#245f57"))
+    ell(360,430,470,470,C("#2a6d62"))
+    ell(360,430,360,360,C("#317a6d"),90)
+    # floor / table
+    poly([(0,672),(1024,672),(1024,1024),(0,1024)], C("#b07a42"))
+    rect(0,672,1024,690,C("#d29a58"))
+    for y in (780,880,960):
+        rect(0,y,1024,y+5,C("#96652f"),140)
+    if table:
+        rect(0,690,1024,1024,C("#8a5a2e"))
+        rect(0,672,1024,696,C("#e0aa62"))
+        for x in range(80,1024,180):
+            rect(x,720,x+4,1024,C("#74481f"),120)
+
+def motion_arcs():
+    for rx,ry,a0,a1 in ((300,240,-35,55),(345,285,-25,45)):
+        arc(760,560,rx,ry,a0,a1,7,C("#ffe98a"),200)
+    for x,y,r in ((620,760,14),(700,810,11),(810,780,16),(900,830,10),(660,700,9)):
+        ell(x,y,r,r*1.35,C("#4a2a16"))
+
+
 def scene():
-    room()
-    spill(770)
-    cat_body(370, 660)
-    front_leg(322, 770, 896)
-    front_leg(430, 770, 896)
-    pawprint(470, 632, 1.1, 24, COF, 230)                 # stamp on chest
-    mug()
-    # right arm curves down and rests its paw flat on top of the mug
-    ostroke(bez((512, 716), (620, 796), (700, 724), (758, 646)), 33, ORL)
-    oell(766, 636, 54, 40, CRM, 6)
-    for dx in (-30, -10, 10, 30):
-        capsule(766 + dx, 652, 766 + dx, 674, 3.5, C("#d8b98c"))
-    cat_head(370, 368, 192)
-    ell(432, 500, 7, 11, COF, 210)                        # drip at mouth
-    rell(462, 484, 20, 9, 24, COF, 150)
-    ring(386, 74, 102, 27, -13, 15, C("#8a5a12"))         # crooked halo
-    ring(386, 74, 102, 27, -13, 9, C("#ffd94d"))
-    for x, y, s in ((258, 54, 17), (516, 98, 13)):        # sparkles
-        poly([(x, y - s), (x + s * 0.32, y - s * 0.32), (x + s, y),
-              (x + s * 0.32, y + s * 0.32), (x, y + s),
-              (x - s * 0.32, y + s * 0.32), (x - s, y),
-              (x - s * 0.32, y - s * 0.32)], C("#ffe98a"))
-    raised_paw(238, 700, 146, 500)                        # the shrug
+    room2()
+    ell(510,962,405,44,C("#6e451e"),75)
+    spill(760)
+    cat_body(345,640)
+    front_leg(298,752,878)
+    front_leg(408,752,878)
+    pawprint(455,618,1.15,24,COF,235)
+    # arm from the shoulder, passing behind the mug; paw lands on top
+    ostroke(bez((468,664),(580,552),(702,520),(800,548)),32,ORL)
+    mug(608,548,1.28)
+    # tapered coffee stream from the mug's lowest lip into the spill
+    poly([(540,766),(592,780),(616,850),(664,890),(622,906),(570,856),(546,800)],C("#4a2a16"))
+    stroke(bez((566,788),(584,838),(612,872),(640,888)),5,C("#a06a38"))
+    for x,y,r in ((640,892,14),(688,904,10),(606,906,9)):
+        ell(x,y,r,r*0.6,C("#4a2a16"))
+    oell(812,552,56,40,OR,7)
+    for dx in (-30,-10,10,30):
+        capsule(812+dx,570,812+dx,592,4,INK)
+    ell(812,540,34,16,ORL)
+    cat_head(345,348,202)
+    ring(362,62,108,28,-13,16,C("#8a5a12"))
+    ring(362,62,108,28,-13,10,C("#ffd94d"))
+    for x,y,s in ((232,44,18),(500,88,14)):
+        poly([(x,y-s),(x+s*0.32,y-s*0.32),(x+s,y),(x+s*0.32,y+s*0.32),(x,y+s),(x-s*0.32,y+s*0.32),(x-s,y),(x-s*0.32,y-s*0.32)],C("#ffe98a"))
+    raised_paw(218,682,128,478)
 
 
 def main():
